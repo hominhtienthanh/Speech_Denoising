@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Denoising System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 Speech Denoising System</h1>
+            <p class="subtitle">Hệ thống khử nhiễu âm thanh bằng Deep Learning</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">📁</div>
+                    <h3>Kéo thả file audio vào đây</h3>
+                    <p>hoặc</p>
+                    <label for="fileInput" class="btn-primary">Chọn file</label>
+                    <input type="file" id="fileInput" accept="audio/*" hidden>
+                    <p class="file-info">Hỗ trợ: WAV, MP3, FLAC, OGG, M4A (tối đa 50MB)</p>
+                </div>
+                
+                <div class="file-info-display" id="fileInfo" style="display: none;">
+                    <h4>File đã chọn:</h4>
+                    <p id="fileName"></p>
+                    <audio id="originalAudio" controls style="width: 100%; margin-top: 10px;"></audio>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="processBtn" class="btn-primary" disabled>
+                    <span id="btnText">Xử lý khử nhiễu</span>
+                    <span id="btnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2>Kết quả</h2>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <h3>Audio gốc</h3>
+                        <audio id="originalResult" controls></audio>
+                        <p class="audio-info" id="originalInfo"></p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Audio đã khử nhiễu</h3>
+                        <audio id="denoisedResult" controls></audio>
+                        <p class="audio-info" id="denoisedInfo"></p>
+                        <a id="downloadBtn" class="btn-download" download>
+                            ⬇️ Tải xuống
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-section">
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Speech Denoising System - Đồ án Deep Learning</p>
+            <p id="modelStatus" class="model-status">Đang kiểm tra model...</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
